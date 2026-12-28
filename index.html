@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nöbet Listesi Hazırlama Sistemi Pro v3.2</title>
+  <title>Nöbet Listesi Hazırlama</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1030,6 +1030,80 @@
       border-color: #0f766e;
     }
 
+    /* Hazırlayan İnteraktif E-posta Linki & Hover Efekti */
+    .author-credit-link {
+      text-decoration: none;
+      transition: color 0.22s ease, transform 0.22s ease;
+    }
+    .author-credit-name {
+      background-image: linear-gradient(90deg, #0d9488, #10b981);
+      background-size: 0% 1.5px;
+      background-position: 0 100%;
+      background-repeat: no-repeat;
+      padding-bottom: 1px;
+      transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+    }
+    .author-mail-pill {
+      padding: 1px 4px;
+      border: 1px solid transparent;
+      color: #64748b;
+      opacity: 0.65;
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .author-mail-cta {
+      display: inline-block;
+      max-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      white-space: nowrap;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-left 0.22s ease;
+    }
+    .author-credit-link:hover,
+    .author-credit-link:focus-visible {
+      color: #0f766e;
+      outline: none;
+    }
+    .author-credit-link:hover .author-credit-name,
+    .author-credit-link:focus-visible .author-credit-name {
+      background-size: 100% 1.5px;
+    }
+    .author-credit-link:hover .author-mail-pill,
+    .author-credit-link:focus-visible .author-mail-pill {
+      opacity: 1;
+      padding: 1px 7px;
+      background-color: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0f766e;
+      box-shadow: 0 2px 8px -2px rgba(13, 148, 136, 0.28);
+      transform: translateY(-0.5px);
+    }
+    .author-credit-link:hover .author-mail-cta,
+    .author-credit-link:focus-visible .author-mail-cta {
+      max-width: 84px;
+      opacity: 1;
+      margin-left: 2px;
+    }
+    html.dark-mode .author-credit-link {
+      color: #94a3b8;
+    }
+    html.dark-mode .author-credit-name {
+      background-image: linear-gradient(90deg, #2dd4bf, #34d399);
+    }
+    html.dark-mode .author-credit-link:hover,
+    html.dark-mode .author-credit-link:focus-visible {
+      color: #5eead4;
+    }
+    html.dark-mode .author-credit-link:hover .author-mail-pill,
+    html.dark-mode .author-credit-link:focus-visible .author-mail-pill {
+      background-color: rgba(20, 184, 166, 0.16);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+      box-shadow: 0 2px 10px -2px rgba(45, 212, 191, 0.32);
+    }
+
     /* Admin Yetki Göstergesi & Özellik Kilidi */
     html:not(.is-admin) .admin-only-feature {
       display: none !important;
@@ -1166,14 +1240,29 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">Nöbet Listesi</h1>
-            <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200/80 tracking-wide">v3.2</span>
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">Nöbet Listesi Hazırlama</h1>
             <span id="cloudStatusBadge" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400 ml-1" title="Giriş yapmadan tarayıcıda yerel çalışır; Google ile giriş yapınca kendi Google Drive hesabınıza otomatik yedeklenir">
               <span id="cloudStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               <span id="cloudStatusText">Yerel kayıt</span>
             </span>
           </div>
-          <p class="hidden sm:block text-[11px] text-slate-400 leading-tight mt-0.5 truncate">Adil Dağıtım &amp; Personel Nöbet Planlama Sistemi</p>
+          <p class="text-[11px] text-slate-400 leading-tight mt-0.5 flex items-center gap-1 min-w-0">
+            <span class="shrink-0">Hazırlayan:</span>
+            <a
+              id="authorCreditLink"
+              href="mailto:ahmetbilgicresmi@gmail.com?subject=N%C3%B6bet%20Listesi%20Haz%C4%B1rlama%20-%20%C4%B0leti%C5%9Fim"
+              class="author-credit-link inline-flex items-center gap-1 font-semibold text-slate-500 truncate"
+              title="ahmetbilgicresmi@gmail.com adresine e-posta gönder"
+            >
+              <span class="author-credit-name">Ahmet Bilgiç</span>
+              <span class="author-mail-pill inline-flex items-center gap-1 rounded-full">
+                <svg class="author-mail-icon w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span class="author-mail-cta">Mail Gönder</span>
+              </span>
+            </a>
+          </p>
         </div>
       </div>
 
@@ -2407,7 +2496,7 @@
     </div>
   </div>
 
-  <script id="admin-vault-bundle" type="application/json">{"v":2,"bundles":[{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"PG6k6MLZUt0s1Z0UZmbifw==","iv":"h52AUQBmXJTAynMNSO8irA==","tag":"VBVA468eyhtPQS9dVDSPqNdJwLYePR9kj3ey1h2sTH0=","ct":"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"},{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"uiUPgglE6mD+PjDSwoXe+w==","iv":"pMKLE7ZUVDQo8PMKoX4tRg==","tag":"lU7VG2Z+bVNDcptcWl669dQ1ydx6yXWIBl7LPLR892c=","ct":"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"},{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"+NxagxtmeG/SC6Q2KjlPeQ==","iv":"Az1/b0VMAatbeTejPwxyag==","tag":"/PKLrea0J9RDa2GWv+04WwO5p2P9OMTpecKTS2l7shM=","ct":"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"},{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"IYBhDtEltlTRU9Bpd8TccA==","iv":"srt/gVVqCpKlDS6fFEWTyw==","tag":"4PaTfPhM0C57ASyvTeeMuT9lIzo+fqCq0SAbYXRlmlg=","ct":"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"}]}</script>
+  <script id="admin-vault-bundle" type="application/json">{"v":2,"bundles":[{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"oj7t8pv1Ahwi27c0OZM35Q==","iv":"lwXREXB33lW2+TwqHMUPdQ==","tag":"4rCnAAkY/uidxgXT1awTps9kBZqoPaM1U9XLDBb2Ea8=","ct":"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"},{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"jnVF+Oc0V/aOxdCLFTrhJw==","iv":"GmzpBCisomFlg9GcSkJqkg==","tag":"oVJ0on4dqjPGRIia8blvLeGFB7ImS2X8ZIFrohRJVEc=","ct":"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"},{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"aQlng9FrTalLvLkhmwx/aA==","iv":"r8XpS2E71HaFNeLcTBVymQ==","tag":"syXPqbQq4adczX4ekdVH8WWlplS7+5cmgSPYj2GwO5k=","ct":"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"},{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"7P/R3rGQUAV5DDFAbpzPag==","iv":"wT5N/NDXX5y270goZ8kuGA==","tag":"1t+rF4gc2GdGM3t77UyNvr5tn4QTiwkXJml2T7CeSOc=","ct":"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"}]}</script>
   <script>
 
     // =========================================================================
@@ -3187,6 +3276,33 @@
       };
     }
 
+    const ADMIN_TS_STORAGE_KEY = 'nobetWebPro_v1_admin_ts';
+
+    function getLocalAdminTimestamp() {
+      try {
+        const n = Number(localStorage.getItem(ADMIN_TS_STORAGE_KEY) || 0);
+        return Number.isFinite(n) ? n : 0;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function setLocalAdminTimestamp(tsMs) {
+      try {
+        localStorage.setItem(ADMIN_TS_STORAGE_KEY, String(Math.max(0, Number(tsMs) || Date.now())));
+      } catch (_) {}
+    }
+
+    function mirrorCurrentStateToLocalAdmin(tsMs = Date.now()) {
+      try {
+        localStorage.setItem(`${STORAGE_KEY}_admin`, JSON.stringify(makeAppSnapshot()));
+        if (typeof loadArchiveList === 'function') {
+          localStorage.setItem(`${ARCHIVE_STORAGE_KEY}_admin`, JSON.stringify(loadArchiveList().slice(0, MAX_ARCHIVE_ITEMS)));
+        }
+        setLocalAdminTimestamp(tsMs);
+      } catch (_) {}
+    }
+
     function getActiveStateStorageKey() {
       const sub = typeof gdState !== 'undefined' && gdState.user?.sub ? gdState.user.sub : '';
       if (sub) return `${STORAGE_KEY}_g_${sub}`;
@@ -3203,7 +3319,14 @@
 
     function saveAppState() {
       try {
-        localStorage.setItem(getActiveStateStorageKey(), JSON.stringify(makeAppSnapshot()));
+        const snapJson = JSON.stringify(makeAppSnapshot());
+        localStorage.setItem(getActiveStateStorageKey(), snapJson);
+        if (typeof adminState !== 'undefined' && adminState.unlocked) {
+          localStorage.setItem(`${STORAGE_KEY}_admin`, snapJson);
+          if (!(typeof gdState !== 'undefined' && gdState.suppressAutoPush)) {
+            setLocalAdminTimestamp(Date.now());
+          }
+        }
         if (typeof scheduleGoogleDriveAutoPush === 'function') scheduleGoogleDriveAutoPush();
       } catch (err) {
         console.warn('Otomatik kayıt yapılamadı:', err);
@@ -9909,7 +10032,12 @@
 
     function saveArchiveList(list) {
       try {
-        localStorage.setItem(getActiveArchiveStorageKey(), JSON.stringify(list.slice(0, MAX_ARCHIVE_ITEMS)));
+        const __archJson = JSON.stringify(list.slice(0, MAX_ARCHIVE_ITEMS));
+        localStorage.setItem(getActiveArchiveStorageKey(), __archJson);
+        if (typeof adminState !== 'undefined' && adminState.unlocked) {
+          localStorage.setItem(`${ARCHIVE_STORAGE_KEY}_admin`, __archJson);
+          if (!(typeof gdState !== 'undefined' && gdState.suppressAutoPush)) setLocalAdminTimestamp(Date.now());
+        }
         if (typeof scheduleGoogleDriveAutoPush === 'function') scheduleGoogleDriveAutoPush();
       } catch (_) {
         showToast('Tarayıcı hafızası dolu olduğu için arşiv kaydedilemedi.', 'warning');
@@ -11150,6 +11278,8 @@
 
       try {
         const payload = makeFullBackupPayload();
+        const pushTsMs = Date.now();
+        payload.updatedAtMs = pushTsMs;
         const sum = summarizeBackupData(payload);
         const jsonStr = JSON.stringify(payload);
 
@@ -11211,6 +11341,10 @@
 
         const savedMeta = await resp.json();
         if (savedMeta?.id) gdState.driveFileId = String(savedMeta.id);
+        if (adminState.unlocked) {
+          const metaTs = Date.parse(savedMeta?.modifiedTime || '') || pushTsMs;
+          mirrorCurrentStateToLocalAdmin(Math.max(pushTsMs, metaTs));
+        }
         gdState.lastSyncAt = new Date().toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
         gdState.syncState = 'synced';
         saveRememberedGoogleProfile();
@@ -11264,10 +11398,27 @@
         if (!resp.ok) throw new Error(`Google Drive yedek okuma hatası (${resp.status}).`);
 
         const parsed = await resp.json();
+        const parsedTs = Number(parsed?.updatedAtMs) || Date.parse(parsed?.exportedAt || '') || Date.parse(foundFile.modifiedTime || '') || 0;
+        if (options.compareWithLocalAdmin && adminState.unlocked) {
+          const localAdminTs = getLocalAdminTimestamp();
+          const localAdminRaw = localStorage.getItem(`${STORAGE_KEY}_admin`);
+          let localHasStaff = false;
+          try {
+            const pLoc = localAdminRaw ? JSON.parse(localAdminRaw) : null;
+            localHasStaff = Array.isArray(pLoc?.staffList) && pLoc.staffList.length > 0;
+          } catch (_) {}
+          if (localHasStaff && localAdminTs > parsedTs) {
+            return { found: true, ok: true, localNewer: true, driveTs: parsedTs, localTs: localAdminTs };
+          }
+        }
+
         gdState.suppressAutoPush = true;
         let sum;
         try {
           sum = applyFullBackupPayload(parsed, { pushUndo, undoLabel: 'Google Drive yükleme öncesi' });
+          if (adminState.unlocked) {
+            mirrorCurrentStateToLocalAdmin(parsedTs || Date.now());
+          }
         } finally {
           gdState.suppressAutoPush = false;
         }
@@ -11279,7 +11430,7 @@
 
         setGoogleModalStatus(`✓ Google Drive yedeğiniz yüklendi: ${sum.staffCount} personel, ${sum.preferredCount} talep, ${sum.excuseCount} izin, ${sum.archiveCount} arşivli ay.`, 'success');
         showToast(`Google Drive yedeği yüklendi (${sum.staffCount} personel, ${sum.preferredCount} talep, ${sum.archiveCount} arşivli ay).`, 'success');
-        return { found: true, ok: true, summary: sum };
+        return { found: true, ok: true, summary: sum, driveTs: parsedTs };
       } catch (err) {
         gdState.syncState = 'error';
         updateGoogleAuthUI();
@@ -11357,14 +11508,40 @@
         updateGoogleAuthUI();
 
         const preSignInAdminSnap = (isEmailAdmin && state.staffList.length > 0) ? makeFullBackupPayload() : null;
-        const pullRes = await pullBackupFromGoogleDrive({ silentIfEmpty: true, pushUndo: prevSub === '' });
+        const pullRes = await pullBackupFromGoogleDrive({
+          silentIfEmpty: true,
+          pushUndo: prevSub === '',
+          compareWithLocalAdmin: isEmailAdmin
+        });
+
+        // Yerel Şifreli Admin verisi Drive'dakinden DAHA YENİ ise onu yükleyip Drive'a eşitle!
+        if (isEmailAdmin && pullRes.ok && pullRes.localNewer) {
+          const localAdminRaw = localStorage.getItem(`${STORAGE_KEY}_admin`);
+          const localAdminArchRaw = localStorage.getItem(`${ARCHIVE_STORAGE_KEY}_admin`);
+          if (localAdminRaw) {
+            gdState.suppressAutoPush = true;
+            try {
+              const mergedLocal = JSON.parse(localAdminRaw);
+              if (localAdminArchRaw) {
+                try { mergedLocal.archiveList = JSON.parse(localAdminArchRaw); } catch (_) {}
+              }
+              applyFullBackupPayload(mergedLocal, { pushUndo: false });
+            } finally {
+              gdState.suppressAutoPush = false;
+            }
+            await pushBackupToGoogleDrive(true);
+            setGoogleModalStatus(`✓ Şifreyle yapılan son değişiklikler yüklendi ve ${profile.email} Google Drive hesabına eşitlendi.`, 'success');
+            showToast('Şifreyle yapılan son değişiklikler yüklendi ve Google Drive\'a eşitlendi!', 'success');
+            return true;
+          }
+        }
+
         const driveEmptyStaff = !pullRes.found || (state.staffList.length === 0 && loadArchiveList().length === 0);
 
         if (pullRes.ok && driveEmptyStaff) {
           if (isEmailAdmin) {
-            // Eğer Admin önceden ekranda şifreyle çalışıyorduysa o veriyi Drive'a aktar;
-            // yoksa yerel Admin önbelleğini veya şifreli 9 kişilik birim şablonunu yükle ve Drive'a kaydet!
             const localAdminCacheRaw = localStorage.getItem(`${STORAGE_KEY}_admin`);
+            const localAdminArchRaw = localStorage.getItem(`${ARCHIVE_STORAGE_KEY}_admin`);
             let seeded = false;
             if (preSignInAdminSnap && preSignInAdminSnap.staffList.length > 0) {
               gdState.suppressAutoPush = true;
@@ -11374,8 +11551,11 @@
               try {
                 const parsedAdminCache = JSON.parse(localAdminCacheRaw);
                 if (Array.isArray(parsedAdminCache?.staffList) && parsedAdminCache.staffList.length > 0) {
+                  if (localAdminArchRaw) {
+                    try { parsedAdminCache.archiveList = JSON.parse(localAdminArchRaw); } catch (_) {}
+                  }
                   gdState.suppressAutoPush = true;
-                  try { restoreAppStateFromObject(parsedAdminCache, { restoreSchedule: true, restorePairRules: true }); seeded = true; }
+                  try { applyFullBackupPayload(parsedAdminCache, { pushUndo: false, focusStep: false }); seeded = true; }
                   finally { gdState.suppressAutoPush = false; }
                 }
               } catch (_) {}
