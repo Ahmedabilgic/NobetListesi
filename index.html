@@ -13,7 +13,9 @@
   <script>
     window.__NOBET_WEB_CONFIG__ = {
       // Google Cloud Console -> OAuth 2.0 Client ID (Web application - herkese açık kimliktir)
-      googleClientId: ''
+      googleClientId: '972418786515-546uj9ngnmnd9kofdaeq237ihjpu25lj.apps.googleusercontent.com',
+      // Yetkili Admin Gmail adreslerinin SHA-256 özetleri (açık e-posta saklanmaz)
+      adminEmailHashes: ["30a4e7eac28b7fbf7a4e3e1acce390695d9b94add4d190cfeb4c6a3ce98b5c50", "a98e6fc9bf91f096d86dc59cb1bf7c726e36dac1c604d5a816f36e2e5442fbff"]
     };
     if (typeof tailwind !== 'undefined') {
       tailwind.config = {
@@ -2335,6 +2337,10 @@
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
             <div class="text-xs font-bold text-slate-800">🏥 Şifreli Birim Kadro Şablonu</div>
             <div id="adminPresetInfo" class="text-[11px] text-slate-600 leading-relaxed"></div>
+            <div id="adminVaultInlineUnlock" class="hidden flex items-center gap-1.5">
+              <input type="password" id="adminVaultInlinePwd" autocomplete="off" class="flex-1 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white" placeholder="Kasa şifresi (fabrika şablonu için)">
+              <button type="button" id="btnAdminVaultInlineUnlock" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition whitespace-nowrap">Kasayı Aç</button>
+            </div>
             <button type="button" id="btnAdminLoadPreset" class="w-full py-2 px-3 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition shadow-2xs">
               Birim Kadrosu &amp; Kurum Adını Yükle
             </button>
@@ -2374,7 +2380,7 @@
     </div>
   </div>
 
-  <script id="admin-vault-bundle" type="application/json">{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"ZG6lUiNyla0OJyW1y6StxA==","iv":"iaHBE89Iuvf8T+8T/gRnvg==","tag":"8ioSt7GAnhfN20kDndMm9cX+i0NTvc6e4146RpZG/wI=","ct":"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"}</script>
+  <script id="admin-vault-bundle" type="application/json">{"v":2,"bundles":[{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"IcZQy2KEnEXSt5wR3oCo5Q==","iv":"aziD/v07SzaNabkZXm1Enw==","tag":"rnYkAYbjPOdfeN6gmFOy+rq8kAhlOaz0sdizgUTLXRc=","ct":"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"},{"v":1,"alg":"AES-256-CTR-HMAC-SHA256","iter":100000,"salt":"FGivPD6RxE/zVQOH8yWRmQ==","iv":"HaLY1d5XoFKkUTzuFo7yVw==","tag":"ucIXm4iwCsNLCb1lzpEj+SmSRrKjulvgtKJAeuTotU0=","ct":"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"}]}</script>
   <script>
 
     // =========================================================================
@@ -10445,8 +10451,24 @@
 
     const adminState = {
       unlocked: false,
+      unlockedVia: '', // '' | 'password' | 'gmail'
       vault: null // { role, hospitalName, unitName, presetStaff }
     };
+
+    async function sha256HexString(text) {
+      if (!(window.crypto && window.crypto.subtle)) return '';
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text)));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function isConfiguredAdminEmail(email) {
+      const hashes = window.__NOBET_WEB_CONFIG__?.adminEmailHashes;
+      if (!Array.isArray(hashes) || !hashes.length) return false;
+      const norm = String(email || '').trim().toLowerCase();
+      if (!norm) return false;
+      const digest = await sha256HexString(norm);
+      return hashes.includes(digest);
+    }
 
     async function deriveAdminVaultKeys(password, saltBytes, iterations) {
       if (!(window.crypto && window.crypto.subtle)) {
@@ -10466,6 +10488,15 @@
     }
 
     async function decryptAdminVaultBundle(password, bundle) {
+      if (!bundle || typeof bundle !== 'object') return null;
+      if (Array.isArray(bundle.bundles)) {
+        for (const sub of bundle.bundles) {
+          const res = await decryptAdminVaultBundle(password, sub);
+          if (res) return res;
+        }
+        return null;
+      }
+      if (!bundle.salt || !bundle.iv || !bundle.tag || !bundle.ct) return null;
       const salt = base64ToBytes(bundle.salt);
       const iv = base64ToBytes(bundle.iv);
       const tag = base64ToBytes(bundle.tag);
@@ -10520,9 +10551,19 @@
       if (loginForm) loginForm.classList.toggle('hidden', adminState.unlocked);
       if (dash) dash.classList.toggle('hidden', !adminState.unlocked);
       const presetInfo = document.getElementById('adminPresetInfo');
-      if (presetInfo && adminState.unlocked && adminState.vault) {
-        const cnt = Array.isArray(adminState.vault.presetStaff) ? adminState.vault.presetStaff.length : 0;
-        presetInfo.textContent = `${adminState.vault.hospitalName || ''} — ${adminState.vault.unitName || ''} (${cnt} personel hazır şablon)`;
+      const inlineUnlock = document.getElementById('adminVaultInlineUnlock');
+      const loadPresetBtn = document.getElementById('btnAdminLoadPreset');
+      if (adminState.unlocked) {
+        if (adminState.vault) {
+          const cnt = Array.isArray(adminState.vault.presetStaff) ? adminState.vault.presetStaff.length : 0;
+          if (presetInfo) presetInfo.textContent = `${adminState.vault.hospitalName || ''} — ${adminState.vault.unitName || ''} (${cnt} personel hazır şablon)`;
+          inlineUnlock?.classList.add('hidden');
+          loadPresetBtn?.classList.remove('hidden');
+        } else {
+          if (presetInfo) presetInfo.textContent = 'Gmail ile otomatik Admin yetkisi aktif. Verileriniz kendi Google Drive hesabınızdan yüklenir. Fabrika çıkışlı şifreli birim kadrosunu açmak isterseniz şifrenizi girin:';
+          inlineUnlock?.classList.remove('hidden');
+          loadPresetBtn?.classList.add('hidden');
+        }
       }
       const cidInp = document.getElementById('adminGoogleClientIdInput');
       if (cidInp && adminState.unlocked) cidInp.value = getConfiguredGoogleClientId();
@@ -10552,7 +10593,7 @@
 
     async function unlockAdminSession(password) {
       const bundle = readAdminVaultBundleElement();
-      if (!bundle || !bundle.ct) {
+      if (!bundle || (!bundle.ct && !Array.isArray(bundle.bundles))) {
         return { ok: false, error: 'Admin şifre kasası bulunamadı.' };
       }
       const vault = await decryptAdminVaultBundle(password, bundle);
@@ -10560,6 +10601,7 @@
         return { ok: false, error: 'Admin şifresi hatalı. Lütfen tekrar deneyin.' };
       }
       adminState.unlocked = true;
+      adminState.unlockedVia = 'password';
       adminState.vault = vault;
       undoStack.length = 0;
       syncUndoButton();
@@ -10609,6 +10651,7 @@
     function lockAdminSession() {
       if (state.swapModeActive && typeof setSwapMode === 'function') setSwapMode(false);
       adminState.unlocked = false;
+      adminState.unlockedVia = '';
       adminState.vault = null;
       applyAdminRoleUI();
 
@@ -10729,6 +10772,22 @@
       document.getElementById('btnAdminLoadPreset')?.addEventListener('click', () => {
         loadAdminVaultPresetIntoWorkspace(false);
         closeAdminModal();
+      });
+
+      document.getElementById('btnAdminVaultInlineUnlock')?.addEventListener('click', async () => {
+        const pwdInp = document.getElementById('adminVaultInlinePwd');
+        const pwd = String(pwdInp?.value || '');
+        if (!pwd) { setAdminPanelStatus('Şifreli kasayı açmak için şifrenizi girin.', 'error'); return; }
+        const bundle = readAdminVaultBundleElement();
+        const vault = bundle ? await decryptAdminVaultBundle(pwd, bundle) : null;
+        if (!vault || vault.role !== 'admin') {
+          setAdminPanelStatus('Kasa şifresi hatalı.', 'error');
+          return;
+        }
+        adminState.vault = vault;
+        if (pwdInp) pwdInp.value = '';
+        applyAdminRoleUI();
+        setAdminPanelStatus('✓ Şifreli birim kadro kasası açıldı.', 'success');
       });
 
       document.getElementById('btnAdminSaveClientId')?.addEventListener('click', () => {
@@ -11221,6 +11280,20 @@
         gdState.driveFileId = '';
         const remembered = loadRememberedGoogleProfile();
         if (remembered && remembered.sub === profile.sub) gdState.autoSync = remembered.autoSync !== false;
+
+        // Admin Gmail listesi kontrolü (SHA-256 hash karşılaştırması)
+        const isEmailAdmin = await isConfiguredAdminEmail(profile.email);
+        if (isEmailAdmin) {
+          adminState.unlocked = true;
+          if (adminState.unlockedVia !== 'password') adminState.unlockedVia = 'gmail';
+          applyAdminRoleUI();
+        } else if (adminState.unlockedVia === 'gmail') {
+          adminState.unlocked = false;
+          adminState.unlockedVia = '';
+          adminState.vault = null;
+          applyAdminRoleUI();
+        }
+
         saveRememberedGoogleProfile();
         updateGoogleAuthUI();
 
@@ -11293,6 +11366,13 @@
       clearRememberedGoogleProfile();
       if (oldToken && window.google?.accounts?.oauth2?.revoke) {
         try { window.google.accounts.oauth2.revoke(oldToken, () => {}); } catch (_) {}
+      }
+      if (adminState.unlockedVia === 'gmail') {
+        if (state.swapModeActive && typeof setSwapMode === 'function') setSwapMode(false);
+        adminState.unlocked = false;
+        adminState.unlockedVia = '';
+        adminState.vault = null;
+        applyAdminRoleUI();
       }
 
       gdState.suppressAutoPush = true;
