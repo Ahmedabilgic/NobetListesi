@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gizlilik Politikası — Nöbet Listesi Planlama Sistemi</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.65;
+      margin: 0;
+      padding: 32px 16px;
+    }
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #0f766e; }
+    .meta { font-size: 13px; color: #64748b; margin-bottom: 24px; }
+    h2 { font-size: 16px; margin: 22px 0 8px; color: #1e293b; }
+    p, li { font-size: 14px; color: #334155; }
+    ul { padding-left: 20px; }
+    a { color: #0d9488; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Gizlilik Politikası</h1>
+    <div class="meta">Nöbet Listesi Planlama Sistemi &bull; Son güncelleme: 2026</div>
+
+    <p>
+      Bu gizlilik politikası, <strong>Nöbet Listesi Planlama Sistemi</strong> web uygulamasının kullanıcı verilerini ve Google Hesabı entegrasyonunu nasıl işlediğini açıklar.
+    </p>
+
+    <h2>1. Toplanan Veriler ve Saklama Yeri</h2>
+    <p>
+      Uygulama tamamen kullanıcının kendi tarayıcısında çalışır; uygulama geliştiricisine ait herhangi bir sunucuda veya merkezi veritabanında kullanıcı verisi, personel ismi, nöbet listesi veya izin/talep bilgisi <strong>toplanmaz ve saklanmaz</strong>.
+    </p>
+    <ul>
+      <li><strong>Yerel Depolama:</strong> Oluşturduğunuz nöbet listeleri ve ayarlar yalnızca kendi cihazınızın tarayıcı hafızasında (<code>localStorage</code>) tutulur.</li>
+      <li><strong>Google ile Giriş ve Google Drive Yedekleme:</strong> İsteğe bağlı olarak Google hesabınızla giriş yaptığınızda uygulama yalnızca <code>openid</code>, <code>email</code>, <code>profile</code> ve <code>https://www.googleapis.com/auth/drive.appdata</code> izinlerini kullanır.</li>
+    </ul>
+
+    <h2>2. Google Drive Verilerinin Kullanımı</h2>
+    <ul>
+      <li><code>drive.appdata</code> izni yalnızca bu uygulamaya özel gizli uygulama klasörüne (<code>appDataFolder</code>) kendi nöbet yedeğinizi (<code>nobet-listesi-yedek.json</code>) kaydetmek ve farklı cihazlardan geri yüklemek için kullanılır.</li>
+      <li>Uygulama, Google Drive'ınızdaki diğer hiçbir dosya veya klasörü görüntüleyemez, okuyamaz, değiştiremez veya silemez.</li>
+      <li>Verileriniz üçüncü taraflarla paylaşılmaz, satılmaz veya reklam/analitik amaçlı kullanılmaz.</li>
+    </ul>
+
+    <h2>3. Verilerin Silinmesi ve Yetki İptali</h2>
+    <p>
+      İstediğiniz zaman uygulama içinden <strong>Çıkış Yap</strong> diyerek oturumu kapatabilir, tarayıcı verilerinizi temizleyebilir ve Google Hesap izinlerinizden (<em>myaccount.google.com/permissions</em>) uygulamanın erişimini kalıcı olarak kaldırabilirsiniz.
+    </p>
+
+    <p style="margin-top: 28px;">
+      <a href="./">&larr; Nöbet Listesi Uygulamasına Dön</a>
+    </p>
+  </main>
+</body>
+</html>
